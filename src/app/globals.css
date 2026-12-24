@@ -7,6 +7,14 @@
   --steel-dim: #7b838b;
   --chalk: #e9ecef;
   --signal: #d6202e;
+  /* the strip at the right edge that belongs to the rod */
+  --lane: 24px;
+  --gutter: clamp(1.25rem, 3.2vw, 3.5rem);
+}
+@media (min-width: 768px) {
+  :root {
+    --lane: 46px;
+  }
 }
 
 @theme inline {
@@ -32,7 +40,25 @@ body {
 
 @layer components {
   .gutter {
-    padding-inline: clamp(1.25rem, 3.2vw, 3.5rem);
+    padding-inline: var(--gutter);
+  }
+  /* everything below the opening stops short of the rod */
+  .laned {
+    margin-right: var(--lane);
+  }
+  .laned .gutter,
+  .laned.gutter {
+    padding-right: max(0.25rem, var(--gutter) - var(--lane));
+  }
+  /* things that slide sideways dissolve before they reach it */
+  .fade-out {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
+    --fade: 2.5rem;
+  }
+  @media (min-width: 768px) {
+    .fade-out {
+      --fade: 6rem;
+    }
   }
   .section {
     padding-top: clamp(5rem, 10vw, 8.5rem);

@@ -59,7 +59,7 @@ export const DRAWINGS: Omit<Photo, "caption">[] = [
 ];
 
 export const LAB: Photo[] = [
-  { src: "/img/wirz/plasma-discharge.jpg", w: 1400, h: 1050, caption: "A discharge in the lab's chamber", alt: "A bright plasma discharge inside a vacuum chamber." },
+  { src: "/img/wirz/plasma-discharge.jpg", w: 1400, h: 1050, caption: "Discharge in the chamber", alt: "A bright plasma discharge inside a vacuum chamber." },
   { src: "/img/wirz/frame-gussets.jpg", w: 1050, h: 1400, caption: "Test stand I built", alt: "An aluminum extrusion test stand on casters with gusset plates bolted at the joints." },
 ];
 

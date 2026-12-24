@@ -57,150 +57,152 @@ export default function Home() {
           </div>
         </Lathe>
 
-        <section id="parts" className="relative z-10 pt-16 motion-safe:-mt-[16svh] md:pt-20">
-          <Head title="Cut by hand">
-            Manual lathe and mill, working from the print. The rod above is modeled on the real ones here.
-          </Head>
-          <Rail photos={PARTS} />
-        </section>
+        <div className="laned">
+          <section id="parts" className="relative z-10 pt-16 motion-safe:-mt-[16svh] md:pt-20">
+            <Head title="Cut by hand">
+              Manual lathe and mill, working from the print. The rod above is modeled on the real ones here.
+            </Head>
+            <Rail photos={PARTS} />
+          </section>
 
-        <section id="racecar" className="section">
-          <div className="grid gap-1 lg:grid-cols-[1.9fr_1fr]">
-            <div className="relative aspect-[3/2]">
-              <Image
-                src="/img/fsae/car.jpg"
-                alt="The Global Formula Racing car in the paddock, wearing number 1."
-                fill
-                sizes="(max-width: 1024px) 100vw, 66vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="relative min-h-[320px] max-lg:hidden">
-              <Image
-                src="/img/fsae/trophy.jpg"
-                alt="The Formula SAE Michigan first place overall trophy at sunset."
-                fill
-                sizes="33vw"
-                className="object-cover object-[50%_80%]"
-              />
-            </div>
-          </div>
-          <div className="gutter mt-8 grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.6fr]">
-            <h2 className="h2">My parts on the car that won FSAE Michigan 2026</h2>
-            <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3">
-              {RACECAR.map((r) => (
-                <div key={r.k}>
-                  <dt className="text-[19px] font-semibold">{r.k}</dt>
-                  <dd className="mt-1 text-steel">{r.v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
-        <section id="case" className="section">
-          <Head title="A metal case for a glass vial">
-            It carries 10 mL of fragrance without letting it touch metal. Four design iterations, two rounds of
-            prints, then 6061 aluminum held to ±0.005 in.
-          </Head>
-          <div className="grid items-stretch gap-1 lg:grid-cols-[1.7fr_1fr]">
-            <CaseModel />
-            <div className="grid grid-cols-2 gap-1 lg:grid-cols-1">
-              <div className="relative min-h-[260px]">
+          <section id="racecar" className="section">
+            <div className="grid gap-1 lg:grid-cols-[1.9fr_1fr]">
+              <div className="relative aspect-[3/2]">
                 <Image
-                  src="/img/precision/print-iterations.jpg"
-                  alt="A white printed case body with red and black cap prototypes."
+                  src="/img/fsae/car.jpg"
+                  alt="The Global Formula Racing car in the paddock, wearing number 1."
                   fill
-                  sizes="(max-width: 1024px) 50vw, 38vw"
-                  className="object-cover object-[50%_35%]"
-                />
-              </div>
-              <div className="relative min-h-[260px]">
-                <Image
-                  src="/img/precision/vials-envelope.jpg"
-                  alt="The case with a red cap beside the glass vials it was sized around."
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 38vw"
+                  sizes="(max-width: 1024px) 100vw, 66vw"
                   className="object-cover"
                 />
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="drawings" className="section">
-          <Deck cards={DRAWINGS}>
-            <h2 className="h2">Drawn so someone else can make it</h2>
-          </Deck>
-        </section>
-
-        <section id="lab" className="section">
-          <Head title="Wirz Aerospace Lab">
-            I measure the vacuum chambers and model them in NX, run Joule heating FEA in COMSOL, and built the stand
-            that carries two of them.
-          </Head>
-          <Row photos={LAB} />
-        </section>
-
-        <section id="navier" className="section">
-          <Head title="Navier, electric hydrofoils">
-            Two summers as an intern. Parts I designed in Onshape and printed shipped to the first customers.
-          </Head>
-          <Row photos={NAVIER} />
-        </section>
-
-        <section id="pinsetter" className="section">
-          <Head title="I kept these running">
-            A year on AMF 82-70 pinsetters. I traced the pin jams to the distributor arm, in amber, dropping pins out
-            of time with its travel. Resetting bolt torques cut downtime 15%.
-          </Head>
-          <Pinsetter />
-        </section>
-
-        <section id="games" className="section">
-          <div className="relative h-[clamp(420px,56.25vw,92svh)] overflow-hidden">
-            <Clip alt="Forsaken Sword gameplay: boss fights on a storm-lit tower and a pirate deck." />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ground via-ground/20 to-transparent" />
-            <div className="gutter absolute inset-x-0 bottom-8 flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <h2 className="h2">Forsaken Sword</h2>
-                <p className="lede mt-2">My dungeon game for iPhone, iPad and Mac. Beta is free.</p>
+              <div className="relative min-h-[320px] max-lg:hidden">
+                <Image
+                  src="/img/fsae/trophy.jpg"
+                  alt="The Formula SAE Michigan first place overall trophy at sunset."
+                  fill
+                  sizes="33vw"
+                  className="object-cover object-[50%_80%]"
+                />
               </div>
-              <a href={PROFILE.game} target="_blank" rel="noopener" className="btn btn-hot">
-                Play it
-              </a>
             </div>
-          </div>
-          <div className="mt-1 grid gap-1 md:grid-cols-[2fr_1fr]">
-            <div className="relative aspect-video overflow-hidden md:aspect-auto md:h-[clamp(320px,37vw,620px)]">
-              <Shots
-                shots={[
-                  { src: "/img/apps/shop-wide.jpg", alt: "A lantern-lit underground machine shop from Max's machining game." },
-                  { src: "/img/apps/shop-saw.jpg", alt: "" },
-                  { src: "/img/apps/shop-wrecks.jpg", alt: "" },
-                ]}
-              />
-              <p className="tile-text">
-                <b>Machining game</b> Read the print, make the part, get graded. In development.
-              </p>
+            <div className="gutter mt-8 grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.6fr]">
+              <h2 className="h2">My parts on the car that won FSAE Michigan 2026</h2>
+              <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3">
+                {RACECAR.map((r) => (
+                  <div key={r.k}>
+                    <dt className="text-[19px] font-semibold">{r.k}</dt>
+                    <dd className="mt-1 text-steel">{r.v}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <div className="relative aspect-video overflow-hidden md:aspect-auto">
-              <Image
-                src="/img/apps/car-teaser.jpg"
-                alt="A brake rotor and hub modeled in 3D, in near darkness."
-                fill
-                sizes="(max-width: 768px) 100vw, 34vw"
-                className="object-cover"
-              />
-              <p className="tile-text">
-                <b>Something for cars</b> Under wraps for now.
-              </p>
+          </section>
+
+          <section id="case" className="section">
+            <Head title="A metal case for a glass vial">
+              It carries 10 mL of fragrance without letting it touch metal. Four design iterations, two rounds of
+              prints, then 6061 aluminum held to ±0.005 in.
+            </Head>
+            <div className="grid items-stretch gap-1 lg:grid-cols-[1.7fr_1fr]">
+              <CaseModel />
+              <div className="grid grid-cols-2 gap-1 lg:grid-cols-1">
+                <div className="relative min-h-[260px]">
+                  <Image
+                    src="/img/precision/print-iterations.jpg"
+                    alt="A white printed case body with red and black cap prototypes."
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 38vw"
+                    className="object-cover object-[50%_35%]"
+                  />
+                </div>
+                <div className="relative min-h-[260px]">
+                  <Image
+                    src="/img/precision/vials-envelope.jpg"
+                    alt="The case with a red cap beside the glass vials it was sized around."
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 38vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+
+          <section id="drawings" className="section">
+            <Deck cards={DRAWINGS}>
+              <h2 className="h2">Drawn so someone else can make it</h2>
+            </Deck>
+          </section>
+
+          <section id="lab" className="section">
+            <Head title="Wirz Aerospace Lab">
+              I measure the vacuum chambers and model them in NX, run Joule heating FEA in COMSOL, and built the stand
+              that carries two of them.
+            </Head>
+            <Row photos={LAB} />
+          </section>
+
+          <section id="navier" className="section">
+            <Head title="Navier, electric hydrofoils">
+              Two summers as an intern. Parts I designed in Onshape and printed shipped to the first customers.
+            </Head>
+            <Row photos={NAVIER} />
+          </section>
+
+          <section id="pinsetter" className="section">
+            <Head title="I kept these running">
+              A year on AMF 82-70 pinsetters. I traced the pin jams to the distributor arm, in amber, dropping pins out
+              of time with its travel. Resetting bolt torques cut downtime 15%.
+            </Head>
+            <Pinsetter />
+          </section>
+
+          <section id="games" className="section">
+            <div className="relative h-[clamp(420px,56.25vw,92svh)] overflow-hidden">
+              <Clip alt="Forsaken Sword gameplay: boss fights on a storm-lit tower and a pirate deck." />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ground via-ground/20 to-transparent" />
+              <div className="gutter absolute inset-x-0 bottom-8 flex flex-wrap items-end justify-between gap-6">
+                <div>
+                  <h2 className="h2">Forsaken Sword</h2>
+                  <p className="lede mt-2">My dungeon game for iPhone, iPad and Mac. Beta is free.</p>
+                </div>
+                <a href={PROFILE.game} target="_blank" rel="noopener" className="btn btn-hot">
+                  Play it
+                </a>
+              </div>
+            </div>
+            <div className="mt-1 grid gap-1 md:grid-cols-[2fr_1fr]">
+              <div className="relative aspect-video overflow-hidden md:aspect-auto md:h-[clamp(320px,37vw,620px)]">
+                <Shots
+                  shots={[
+                    { src: "/img/apps/shop-wide.jpg", alt: "A lantern-lit underground machine shop from Max's machining game." },
+                    { src: "/img/apps/shop-saw.jpg", alt: "" },
+                    { src: "/img/apps/shop-wrecks.jpg", alt: "" },
+                  ]}
+                />
+                <p className="tile-text">
+                  <b>Machining game</b> Read the print, make the part, get graded. In development.
+                </p>
+              </div>
+              <div className="relative aspect-video overflow-hidden md:aspect-auto">
+                <Image
+                  src="/img/apps/car-teaser.jpg"
+                  alt="A brake rotor and hub modeled in 3D, in near darkness."
+                  fill
+                  sizes="(max-width: 768px) 100vw, 34vw"
+                  className="object-cover"
+                />
+                <p className="tile-text">
+                  <b>Something for cars</b> Under wraps for now.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
       </main>
 
-      <footer id="contact" className="gutter pb-14 pt-24 md:pt-32">
+      <footer id="contact" className="laned gutter pb-14 pt-24 md:pt-32">
         <h2 className="h1 max-w-[14ch]">Hire me for summer 2027</h2>
         <div className="mt-10 flex flex-wrap gap-3">
           <a href={PROFILE.resume} target="_blank" className="btn btn-hot">

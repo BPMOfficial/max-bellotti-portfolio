@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { CUTS, FILM_END, ROD } from "@/lib/lathe";
+import { FILM_END, ROD } from "@/lib/lathe";
+import { currentCut, followPlayhead } from "@/lib/playhead";
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (t: number) => t * t * (3 - 2 * t);
@@ -22,8 +23,8 @@ export function RodBar() {
     const hero = document.getElementById("top")!;
     const el = rod.current!;
     const nt = nut.current!;
-    const tall = matchMedia("(max-aspect-ratio: 1/1)");
     let raf = 0;
+    let p = 0;
     let run = { from: 0, length: 1, heroEnd: 0, max: 1 };
     let grab: number | null = null;
     let moved = false;
@@ -34,8 +35,7 @@ export function RodBar() {
       const vh = innerHeight;
       const travel = hero.offsetHeight - vh;
       const max = root.scrollHeight - vh;
-      const p = travel > 1 ? scrollY / travel : 1;
-      const cut = tall.matches ? CUTS.tall : CUTS.wide;
+      const cut = currentCut();
       // same rounding as the film, so one takes over exactly as the other stops
       const shown = Math.round(Math.min(1, p / FILM_END) * (cut.count - 1)) === cut.count - 1;
       el.style.visibility = shown ? "visible" : "hidden";
@@ -116,7 +116,10 @@ export function RodBar() {
     };
 
     root.classList.add("has-rod");
-    draw();
+    const stop = followPlayhead((at) => {
+      p = at;
+      draw();
+    });
     addEventListener("scroll", queue, { passive: true });
     const size = new ResizeObserver(queue);
     size.observe(root);
@@ -128,6 +131,7 @@ export function RodBar() {
     el.addEventListener("pointercancel", up);
     nt.addEventListener("click", click);
     return () => {
+      stop();
       cancelAnimationFrame(raf);
       root.classList.remove("has-rod", "seated");
       size.disconnect();

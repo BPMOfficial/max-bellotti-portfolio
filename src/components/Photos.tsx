@@ -131,7 +131,7 @@ export function Rail({ photos }: { photos: Photo[] }) {
           e.preventDefault();
           e.stopPropagation();
         }}
-        className="rail flex h-[clamp(320px,62svh,680px)] cursor-grab gap-1 overflow-x-auto active:cursor-grabbing"
+        className="rail fade-out flex h-[clamp(320px,62svh,680px)] cursor-grab gap-1 overflow-x-auto pr-10 md:pr-24 active:cursor-grabbing"
       >
         {photos.map((p, i) => (
           <div key={p.src} className="h-full shrink-0" style={{ aspectRatio: `${p.w} / ${p.h}` }}>

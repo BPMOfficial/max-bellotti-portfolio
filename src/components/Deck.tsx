@@ -50,7 +50,7 @@ export function Deck({ cards, children }: { cards: Card[]; children: ReactNode }
   };
 
   return (
-    <div ref={box} className="gutter grid items-center gap-x-16 gap-y-8 pb-10 lg:grid-cols-[1fr_1.7fr]">
+    <div ref={box} className="fade-out -my-16 grid items-center gap-x-16 gap-y-8 overflow-x-clip py-16 pr-12 pl-(--gutter) md:pr-28 lg:grid-cols-[1fr_1.7fr]">
       <div>
         {children}
         <div className="mt-6 flex items-center gap-3 md:mt-8">
