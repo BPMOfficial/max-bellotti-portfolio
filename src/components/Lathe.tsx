@@ -42,7 +42,7 @@ export function Lathe({ children }: { children: ReactNode }) {
     };
     const draw = () => {
       raf = 0;
-      const p = reduced ? 1 : progress();
+      const p = reduced ? 0 : progress();
       sec.style.setProperty("--p", p.toFixed(4));
       const i = nearest(Math.round(p * (set.count - 1)));
       if (i < 0 || i === drawn) return;
@@ -79,7 +79,7 @@ export function Lathe({ children }: { children: ReactNode }) {
       });
 
     (async () => {
-      if (reduced) return load(set.count - 1);
+      if (reduced) return load(0);
       await load(0);
       const order: number[] = [];
       const seen = new Set([0]);

@@ -16,9 +16,9 @@ def ramp(x, a, b):
     return u * u * (3 - 2 * u)
 
 
-def line(n, f, size, upright=False):
+def line(n, f, size):
     """A mask that varies along one axis only."""
-    m = Image.new("L", (1, n) if upright else (n, 1))
+    m = Image.new("L", (n, 1))
     m.putdata([round(255 * f(i / (n - 1))) for i in range(n)])
     return m.resize(size, Image.NEAREST)
 
@@ -26,11 +26,12 @@ def line(n, f, size, upright=False):
 def blend(path, t, cut):
     im = Image.open(path).convert("RGB")
     w, h = im.size
-    fx, fy = (.15, .17) if cut == "d" else (.15, .11)
     quiet = .85 * (1 - ramp(t, 22, 34)) if cut == "d" else 0       # keep the headline's side calm until the camera moves in
+    fx, fy = (.17, .15) if cut == "d" else (.15, .11)
     across = line(w, lambda x: ramp(x, 0, fx) * ramp(1 - x, 0, fx) * (1 - quiet * (1 - ramp(x, .30, .46))), im.size)
-    down = line(h, lambda y: ramp(y, 0, fy) * ramp(1 - y, 0, fy), im.size, True)
-    mask = ImageChops.multiply(across, down)
+    down = line(h, lambda y: ramp(y, 0, fy) * ramp(1 - y, 0, fy), im.size[::-1]).transpose(Image.ROTATE_270)
+    corner = Image.radial_gradient("L").resize(im.size, Image.BICUBIC).point([round(255 * (1 - ramp(v / 255, .42, 1.0))) for v in range(256)])
+    mask = ImageChops.multiply(ImageChops.multiply(across, down), corner)
     return ImageChops.screen(ImageChops.multiply(im, Image.merge("RGB", [mask] * 3)), Image.new("RGB", im.size, PAGE))
 
 

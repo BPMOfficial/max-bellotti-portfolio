@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { CaseModel } from "@/components/CaseModel";
 import { Clip } from "@/components/Clip";
 import { Deck } from "@/components/Deck";
@@ -55,6 +55,20 @@ export default function Home() {
               Mechanical engineering, Oregon State. Looking for a summer 2027 internship.
             </p>
           </div>
+          {[
+            ["Turn it to size", 0.36, 0.52],
+            ["Break the edge", 0.53, 0.61],
+            ["Cut the thread", 0.66, 0.88],
+          ].map(([label, a, b]) => (
+            <p
+              key={label}
+              aria-hidden
+              className="cue h2 gutter absolute right-0 top-[14svh] text-right"
+              style={{ "--a": a, "--b": b } as CSSProperties}
+            >
+              {label}
+            </p>
+          ))}
         </Lathe>
 
         <section id="parts" className="pt-16 md:pt-20">

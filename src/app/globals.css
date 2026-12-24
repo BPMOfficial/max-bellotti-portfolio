@@ -133,6 +133,11 @@ body {
   transform: translateY(calc(var(--p, 0) * -14vh));
 }
 
+/* visible between scroll positions --a and --b */
+.cue {
+  opacity: clamp(0, min((var(--p, 0) - var(--a)) * 40, (var(--b) - var(--p, 0)) * 40), 1);
+}
+
 .rail {
   scrollbar-width: none;
 }

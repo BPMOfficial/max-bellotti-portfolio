@@ -38,7 +38,7 @@ blender/              scripts that build the lathe, case and pinsetter
   slider scrubs the case; the button plays the pinsetter.
 
 Models render only while on screen. With reduced motion switched on, the lathe
-shows its last frame and nothing plays by itself. If WebGL is missing, the still
+shows one still frame and nothing plays by itself. If WebGL is missing, the still
 image stays.
 
 ## Photo credit
