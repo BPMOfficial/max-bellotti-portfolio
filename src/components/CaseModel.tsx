@@ -11,8 +11,9 @@ const OPTS: StageOptions = {
   clip: "run",
   span: 1.2,
   swing: 1.1,
-  exposure: 1.25,
-  wide: { position: [0.6, 0.5, 2.45], target: [0, 0.03, 0], fov: 28 },
+  exposure: 1.1,
+  metal: true,
+  wide: { position: [0.6, 0.5, 2.6], target: [0, 0.03, 0], fov: 28 },
   tall: { position: [0.6, 0.55, 3.2], target: [0, 0.03, 0], fov: 28 },
 };
 

@@ -20,7 +20,29 @@ export type StageOptions = {
   /** How far the visitor may turn the model either way, in radians. */
   swing?: number;
   exposure?: number;
+  /** Bare metal needs dark surroundings and strip lights, not an even room. */
+  metal?: boolean;
 };
+
+/** A dark studio: two tall softboxes, a top light and a faint floor bounce. */
+function strips() {
+  const room = new THREE.Scene();
+  room.background = new THREE.Color(0x07090c);
+  const panel = (w: number, h: number, at: [number, number, number], hex: number, gain: number) => {
+    const mat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+    mat.color.set(hex).multiplyScalar(gain);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    m.position.set(...at);
+    m.lookAt(0, 0, 0);
+    room.add(m);
+  };
+  panel(2.2, 9, [-5, 1, 3], 0xfff0dc, 4);
+  panel(1.4, 9, [5.5, 1, 0.5], 0xd6e6ff, 9);
+  panel(0.7, 8, [1.6, 1, 6], 0xffffff, 3);
+  panel(6, 6, [0, 7, 0], 0xffffff, 2.5);
+  panel(12, 12, [0, -5, 0], 0x39424c, 0.7);
+  return room;
+}
 
 /**
  * One GLB on a dark ground with one animation clip that is either scrubbed
@@ -61,14 +83,17 @@ export class Stage {
     host.appendChild(el);
 
     const pmrem = new THREE.PMREMGenerator(this.renderer);
-    const room = new RoomEnvironment();
-    this.scene.environment = pmrem.fromScene(room, 0.04).texture;
-    this.scene.environmentIntensity = 0.7;
-    room.dispose();
+    const room = opts.metal ? strips() : new RoomEnvironment();
+    this.scene.environment = pmrem.fromScene(room, opts.metal ? 0.02 : 0.04).texture;
+    this.scene.environmentIntensity = opts.metal ? 1 : 0.5;
+    room.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh) m.geometry.dispose();
+    });
     pmrem.dispose();
 
     const s = opts.span;
-    const key = new THREE.DirectionalLight(0xfff1de, 2.6);
+    const key = new THREE.DirectionalLight(0xfff1de, opts.metal ? 0.6 : 2.6);
     key.position.set(-1.1 * s, 2.2 * s, 1.5 * s);
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
@@ -80,8 +105,8 @@ export class Stage {
     key.shadow.radius = 4;
     const rim = new THREE.DirectionalLight(0x9fc4ff, 1.8);
     rim.position.set(1.6 * s, 1.2 * s, -1.8 * s);
-    const side = new THREE.DirectionalLight(0xffffff, 2.2);
-    side.position.set(2.4 * s, 0.6 * s, 0.7 * s);
+    const side = new THREE.DirectionalLight(0xffffff, 3);
+    side.position.set(2.4 * s, 0.6 * s, 0.1 * s);
     this.scene.add(key, rim, side);
 
     this.controls = new OrbitControls(this.camera, el);

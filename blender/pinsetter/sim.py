@@ -197,6 +197,13 @@ def exit_path(track0, f0):
 def main():
     args = sys.argv[sys.argv.index('--') + 1:]
     allp = dict(enumerate(SPOTS))
+    if len(args) > 1 and args[1] == 'spare':
+        left = {i: SPOTS[i] for i in (2, 5, 9)}
+        for n in range(16):
+            bx, bdx = .10 + .02 * (n % 4), .01 + .025 * (n // 4)
+            o = run(8.0, 11.0, LAUNCH2, left, bx, bdx)
+            print("SPARE", round(bx, 3), round(bdx, 3), [[round(v, 2) for v in o[i][-1][:3]] for i in left], 'fly', round(max(s[2] for i in left for s in o[i]), 2), flush=True)
+        return
     if len(args) > 1:
         import random
         rnd = random.Random(int(args[2]) if len(args) > 2 else 4)

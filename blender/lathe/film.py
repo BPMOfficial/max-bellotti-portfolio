@@ -172,7 +172,7 @@ def bar(t):
     if threaded:
         # grid sheared along the helix so its lines follow the thread
         sub = 20
-        K = int((END - xa) / P * sub) + sub + 2
+        K = int((END - xa) / P * sub) + 2 * sub + 2
         k = np.arange(K)[:, None]
         q = np.arange(seg)[None, :] / seg
         lead = k / sub - 1 + q                             # turns along the helix, from xa
@@ -338,13 +338,17 @@ def hermite(keys, t, f):
     return ((1 + 2 * u) * (1 - u) ** 2 * Y[i] + u * (1 - u) ** 2 * h[i] * m[i] + u * u * (3 - 2 * u) * Y[i + 1] + u * u * (u - 1) * h[i] * m[i + 1])
 
 
+CUTAT = (-.122, -.012, 1.045)
+
+
 def camera(t):
     k = CAM[CUT]
     # distance is eased in log space so the glide feels even
-    v = lambda j, i: hermite(k, t, lambda q: q[j][i])
-    look = Vector([v(2, i) for i in range(3)])
     rel = [hermite(k, t, lambda q: (Vector(q[1]) - Vector(q[2])).normalized()[i]) for i in range(3)]
     dist = math.exp(hermite(k, t, lambda q: math.log((Vector(q[1]) - Vector(q[2])).length)))
+    # aim is eased as an offset from the cut measured in camera distances, so the cut never slides out of frame mid glide
+    aim = [hermite(k, t, lambda q: (q[2][i] - CUTAT[i]) / (Vector(q[1]) - Vector(q[2])).length) for i in range(3)]
+    look = Vector(CUTAT) + Vector(aim) * dist
     pos = look + Vector(rel).normalized() * dist
     cam.location = pos
     cam.rotation_euler = (look - pos).to_track_quat("-Z", "Y").to_euler()
@@ -375,7 +379,7 @@ def light():
     area("Strip", (.95, .75, 1.75), (-.1, 0, 1.05), (.25, 1.3), 13, (.70, .84, 1.), 120)
     area("Warm", (1.35, -.75, .85), (-.05, 0, .95), (.35, .5), 13, (1., .50, .20), 110)
     area("Fill", (.0, -2.6, 1.2), (.1, 0, .8), (2.2, 1.), 5, (.72, .84, 1.))
-    area("FaceCard", (.85, .95, .86), (-.07, 0, 1.05), (.55, .75), .55, (.80, .90, 1.), 90)
+    area("FaceCard", (.85, .95, .86), (-.07, 0, 1.05), (.55, .75), .28, (.80, .90, 1.), 90)
     w = bpy.data.worlds.new("W")
     S.world = w
     w.use_nodes = True
