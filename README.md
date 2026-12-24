@@ -36,6 +36,7 @@ blender/              scripts that build the lathe, case and pinsetter
   scroll position. The finished rod then leaves the machine and becomes the
   page's scroll bar (`src/components/RodBar.tsx`). `blender/lathe/exit.py` and
   `encode_exit.py` make those frames and the bar's pictures.
+  The film and the rod both follow `src/lib/playhead.ts`, which eases the scroll.
 - **Decant case and pinsetter:** GLB files with one animation clip each. The
   slider scrubs the case; the button plays the pinsetter.
 

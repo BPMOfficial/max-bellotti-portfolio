@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { FILM_END } from "@/lib/lathe";
+import { CALM, FILM_END } from "@/lib/lathe";
 import { currentCut, followPlayhead } from "@/lib/playhead";
 
 const url = (dir: string, i: number) =>
@@ -44,8 +44,8 @@ export function Lathe({ children }: { children: ReactNode }) {
       const lo = Math.floor(pos);
       const f = pos - lo;
       const mix = f * f * (3 - 2 * f);
-      // between two frames, show some of each; the last one is empty and never mixes
-      if (mix > 0.02 && mix < 0.98 && lo + 1 < last && ready.has(lo) && ready.has(lo + 1)) {
+      const calm = CALM.some(([a, b]) => lo >= a && lo <= b);
+      if (calm && mix > 0.02 && mix < 0.98 && ready.has(lo) && ready.has(lo + 1)) {
         const key = `${lo}+${mix.toFixed(2)}`;
         if (key === drawn) return;
         drawn = key;

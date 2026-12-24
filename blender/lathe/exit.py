@@ -15,7 +15,8 @@ import film as f
 
 OUT, CUT, WHAT, *TS = sys.argv[sys.argv.index("--") + 1:]
 S = bpy.context.scene
-FRAMES = {"d": 27, "m": 18}[CUT]
+FRAMES = 54
+BLUR = {"d": 1 / 27, "m": 1 / 18}[CUT]           # how much of the move the shutter sees
 LEFT, RIGHT = -.40, f.END                     # the finished bar, chuck end to threaded end
 FREE = .26                                    # how far it slides to clear the jaws
 TALL = .62                                    # share of the picture height it ends up filling
@@ -111,7 +112,7 @@ elif WHAT == "fly":
         name = f"u{u:.2f}" if TS else f"{i + 1:03d}"
         if not TS and os.path.exists(os.path.join(OUT, name + ".png")):
             continue
-        for fr, w in ((1, u), (2, min(1, u + 1 / FRAMES))):
+        for fr, w in ((1, u), (2, min(1, u + BLUR))):
             b, q, k = place(w)
             rod.location, rod.rotation_quaternion, rod.scale = b, q, (k,) * 3
             for path in ("location", "rotation_quaternion", "scale"):

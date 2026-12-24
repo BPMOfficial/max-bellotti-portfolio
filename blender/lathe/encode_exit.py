@@ -10,7 +10,7 @@ from PIL import Image, ImageChops
 SRC, DST = sys.argv[1:3]
 argv, sys.argv = sys.argv, [sys.argv[0], os.devnull, os.path.join(DST, "seq/lathe")]
 from encode import PAGE, blend, ramp            # with no source folder it only lends its functions
-FIRST = {"d": 97, "m": 65}
+FIRST = {"d": 192, "m": 191}
 
 
 def save(im, path, hi):

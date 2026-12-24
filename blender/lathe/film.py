@@ -14,7 +14,7 @@ OUT, CUT, *REST = sys.argv[sys.argv.index("--") + 1:]
 OPT = dict(a.split("=") for a in REST if "=" in a)
 S, O = bpy.context.scene, bpy.data.objects
 AX, TAU = 1.05, 2 * math.pi
-N = {"d": 96, "m": 64, "poster": 1}[CUT]
+N = {"d": 191, "m": 190, "poster": 1}[CUT]
 RES = {"d": (1600, 900), "m": (720, 1080), "poster": (2400, 1350)}[CUT]
 
 # ------------------------------------------------------------------ the job, in metres
