@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { CaseModel } from "@/components/CaseModel";
 import { Clip } from "@/components/Clip";
 import { Deck } from "@/components/Deck";
@@ -7,6 +7,7 @@ import { Lathe } from "@/components/Lathe";
 import { MailLinks } from "@/components/MailLinks";
 import { Rail, Row } from "@/components/Photos";
 import { Pinsetter } from "@/components/Pinsetter";
+import { RodBar } from "@/components/RodBar";
 import { Shots } from "@/components/Shots";
 import { DRAWINGS, LAB, NAV, NAVIER, PARTS, PROFILE, RACECAR } from "@/lib/content";
 
@@ -40,6 +41,8 @@ export default function Home() {
         </div>
       </header>
 
+      <RodBar />
+
       <main>
         <Lathe>
           <div className="hero-copy gutter absolute inset-x-0 top-[13svh] md:top-auto md:bottom-[12svh]">
@@ -48,30 +51,13 @@ export default function Home() {
               <br />
               Bellotti
             </h1>
-            <p className="lede mt-5 max-w-[30ch] text-chalk">
-              I design parts, then cut them myself on manual machines.
-            </p>
-            <p className="mt-3 max-w-[38ch] text-steel">
+            <p className="lede mt-5 max-w-[34ch]">
               Mechanical engineering, Oregon State. Looking for a summer 2027 internship.
             </p>
           </div>
-          {[
-            ["Turn it to size", 0.36, 0.52],
-            ["Break the edge", 0.53, 0.61],
-            ["Cut the thread", 0.66, 0.88],
-          ].map(([label, a, b]) => (
-            <p
-              key={label}
-              aria-hidden
-              className="cue h2 gutter absolute right-0 top-[14svh] text-right"
-              style={{ "--a": a, "--b": b } as CSSProperties}
-            >
-              {label}
-            </p>
-          ))}
         </Lathe>
 
-        <section id="parts" className="pt-16 md:pt-20">
+        <section id="parts" className="relative z-10 pt-16 motion-safe:-mt-[16svh] md:pt-20">
           <Head title="Cut by hand">
             Manual lathe and mill, working from the print. The rod above is modeled on the real ones here.
           </Head>
@@ -101,7 +87,7 @@ export default function Home() {
           </div>
           <div className="gutter mt-8 grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.6fr]">
             <h2 className="h2">My parts on the car that won FSAE Michigan 2026</h2>
-            <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+            <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3">
               {RACECAR.map((r) => (
                 <div key={r.k}>
                   <dt className="text-[19px] font-semibold">{r.k}</dt>
@@ -143,13 +129,9 @@ export default function Home() {
         </section>
 
         <section id="drawings" className="section">
-          <div className="gutter grid items-center gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.7fr]">
-            <div>
-              <h2 className="h2">Drawn so someone else can make it</h2>
-              <p className="lede mt-4">Siemens NX. Flick through the sheets.</p>
-            </div>
-            <Deck cards={DRAWINGS} />
-          </div>
+          <Deck cards={DRAWINGS}>
+            <h2 className="h2">Drawn so someone else can make it</h2>
+          </Deck>
         </section>
 
         <section id="lab" className="section">

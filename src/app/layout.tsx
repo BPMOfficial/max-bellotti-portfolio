@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "Max Bellotti, mechanical engineer",
   description:
-    "I design parts, then cut them myself on manual machines. Mechanical engineering at Oregon State, looking for a summer 2027 internship.",
+    "Mechanical engineering at Oregon State. Machined parts, CAD, lab work and games. Looking for a summer 2027 internship.",
   keywords: [
     "mechanical engineering",
     "aerospace",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Max Bellotti, mechanical engineer",
     description:
-      "I design parts, then cut them myself on manual machines.",
+      "Mechanical engineering at Oregon State, looking for a summer 2027 internship.",
     url: SITE,
     siteName: "Max Bellotti",
     type: "website",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Max Bellotti, mechanical engineer",
     description:
-      "I design parts, then cut them myself on manual machines.",
+      "Mechanical engineering at Oregon State, looking for a summer 2027 internship.",
     images: ["/seq/lathe/poster.jpg"],
   },
   robots: { index: true, follow: true },

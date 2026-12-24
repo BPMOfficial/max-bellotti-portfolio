@@ -33,7 +33,9 @@ blender/              scripts that build the lathe, case and pinsetter
 ## 3D
 
 - **Lathe:** rendered in Blender to a frame sequence, drawn to a canvas by
-  scroll position.
+  scroll position. The finished rod then leaves the machine and becomes the
+  page's scroll bar (`src/components/RodBar.tsx`). `blender/lathe/exit.py` and
+  `encode_exit.py` make those frames and the bar's pictures.
 - **Decant case and pinsetter:** GLB files with one animation clip each. The
   slider scrubs the case; the button plays the pinsetter.
 

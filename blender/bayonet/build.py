@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 args = sys.argv[sys.argv.index("--") + 1:]
 OUT = args[0]
 FPS, END = 30, 180
-RISE, TURN, DROP = 44.0, 60.0, 5.0
+RISE, TURN, DROP = 19.0, 60.0, 5.0   # locked: only the push button clears the sleeve
 VIEW = 30.0                       # camera azimuth from -Y toward +X, turned to face front
 SCALE, MID = 1 / 129.0, 64.5
 

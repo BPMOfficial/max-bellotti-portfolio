@@ -1,13 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useNear } from "@/hooks/useNear";
 import type { Photo } from "@/lib/content";
 
 type Card = Omit<Photo, "caption">;
 
 /** Drawings as a stack of sheets: flick the top one away to see the next. */
-export function Deck({ cards }: { cards: Card[] }) {
+export function Deck({ cards, children }: { cards: Card[]; children: ReactNode }) {
+  const [box, , visible] = useNear<HTMLDivElement>();
+  const [found, setFound] = useState(false);
+  const [hint, setHint] = useState(0);
   const [top, setTop] = useState(0);
   const [dx, setDx] = useState(0);
   const [leaving, setLeaving] = useState(0);
@@ -15,8 +19,17 @@ export function Deck({ cards }: { cards: Card[] }) {
   const start = useRef<number | null>(null);
   const n = cards.length;
 
+  // until someone moves a card, the top one stirs now and then
+  useEffect(() => {
+    if (!visible || found || hint > 3) return;
+    const t = setTimeout(() => setHint((h) => h + 1), hint ? 4200 : 900);
+    return () => clearTimeout(t);
+  }, [visible, found, hint]);
+  const nudging = !found && hint > 0 && visible;
+
   const throwCard = (dir: number) => {
     if (leaving) return;
+    setFound(true);
     setLeaving(dir);
     setTimeout(() => {
       setTop((t) => (t + 1) % n);
@@ -25,6 +38,7 @@ export function Deck({ cards }: { cards: Card[] }) {
     }, 280);
   };
   const back = () => {
+    setFound(true);
     if (!leaving) setTop((t) => (t - 1 + n) % n);
   };
   const release = () => {
@@ -36,7 +50,25 @@ export function Deck({ cards }: { cards: Card[] }) {
   };
 
   return (
-    <div>
+    <div ref={box} className="gutter grid items-center gap-x-16 gap-y-8 pb-10 lg:grid-cols-[1fr_1.7fr]">
+      <div>
+        {children}
+        <div className="mt-6 flex items-center gap-3 md:mt-8">
+          <button type="button" onClick={back} aria-label="Previous drawing" className="round round-lg">←</button>
+          <button
+            key={nudging ? hint : "still"}
+            type="button"
+            onClick={() => throwCard(1)}
+            aria-label="Next drawing"
+            className={`round round-lg border-chalk ${nudging ? "press" : ""}`}
+          >
+            →
+          </button>
+          <p className="ml-2 tabular-nums text-steel" aria-live="polite">
+            {top + 1} / {n}
+          </p>
+        </div>
+      </div>
       <div
         role="group"
         aria-roledescription="card stack"
@@ -50,6 +82,7 @@ export function Deck({ cards }: { cards: Card[] }) {
           if (leaving) return;
           start.current = e.clientX;
           setHeld(true);
+          setFound(true);
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={(e) => start.current !== null && setDx(e.clientX - start.current)}
@@ -64,9 +97,9 @@ export function Deck({ cards }: { cards: Card[] }) {
           const d = Math.max(0, depth - (leaving ? 1 : 0));
           return (
             <div
-              key={c.src}
+              key={isTop && nudging ? `${c.src}-${hint}` : c.src}
               aria-hidden={!isTop}
-              className="absolute inset-0 overflow-hidden rounded-md bg-white shadow-[0_18px_50px_rgba(0,0,0,.55)]"
+              className={`absolute inset-0 overflow-hidden rounded-md bg-white shadow-[0_18px_50px_rgba(0,0,0,.55)] ${isTop && nudging ? "peek" : ""}`}
               style={{
                 zIndex: n - depth,
                 opacity: d > 3 ? 0 : 1,
@@ -88,13 +121,6 @@ export function Deck({ cards }: { cards: Card[] }) {
             </div>
           );
         })}
-      </div>
-      <div className="mt-14 flex items-center gap-3">
-        <button type="button" onClick={back} aria-label="Previous drawing" className="round">←</button>
-        <button type="button" onClick={() => throwCard(1)} aria-label="Next drawing" className="round">→</button>
-        <p className="ml-2 tabular-nums text-steel" aria-live="polite">
-          {top + 1} / {n}
-        </p>
       </div>
     </div>
   );

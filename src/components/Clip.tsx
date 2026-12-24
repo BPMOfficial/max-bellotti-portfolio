@@ -42,7 +42,7 @@ export function Clip({ alt }: { alt: string }) {
         type="button"
         onClick={() => setWants(!(wants ?? !reduced))}
         aria-label={(wants ?? !reduced) ? "Pause gameplay" : "Play gameplay"}
-        className="round absolute right-4 top-4 z-10 bg-ground/50"
+        className="round absolute right-[clamp(2rem,3.2vw,3.5rem)] top-4 z-10 bg-ground/50"
       >
         {(wants ?? !reduced) ? "❚❚" : "▶"}
       </button>

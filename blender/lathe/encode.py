@@ -24,7 +24,7 @@ def line(n, f, size):
 
 
 def blend(path, t, cut):
-    im = Image.open(path).convert("RGB")
+    im = (path if isinstance(path, Image.Image) else Image.open(path)).convert("RGB")
     w, h = im.size
     quiet = .85 * (1 - ramp(t, 22, 34)) if cut == "d" else 0       # keep the headline's side calm until the camera moves in
     fx, fy = (.17, .15) if cut == "d" else (.15, .11)

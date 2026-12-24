@@ -13,8 +13,8 @@ const OPTS: StageOptions = {
   swing: 1.1,
   exposure: 1.1,
   metal: true,
-  wide: { position: [0.6, 0.5, 2.6], target: [0, 0.03, 0], fov: 28 },
-  tall: { position: [0.6, 0.55, 3.2], target: [0, 0.03, 0], fov: 28 },
+  wide: { position: [0.6, 0.42, 2.3], target: [0, -0.04, 0], fov: 28 },
+  tall: { position: [0.6, 0.47, 3.1], target: [0, -0.04, 0], fov: 28 },
 };
 
 const STEPS = [

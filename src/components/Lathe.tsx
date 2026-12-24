@@ -2,11 +2,8 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { CUTS, FILM_END } from "@/lib/lathe";
 
-const SETS = {
-  wide: { dir: "/seq/lathe/d", count: 96 },
-  tall: { dir: "/seq/lathe/m", count: 64 },
-};
 const url = (dir: string, i: number) =>
   `${dir}/${String(i + 1).padStart(4, "0")}.webp`;
 
@@ -23,7 +20,7 @@ export function Lathe({ children }: { children: ReactNode }) {
     const sec = section.current!;
     const cv = canvas.current!;
     const ctx = cv.getContext("2d")!;
-    const set = matchMedia("(max-aspect-ratio: 1/1)").matches ? SETS.tall : SETS.wide;
+    const set = matchMedia("(max-aspect-ratio: 1/1)").matches ? CUTS.tall : CUTS.wide;
     const frames: (HTMLImageElement | undefined)[] = new Array(set.count);
     let raf = 0;
     let dead = false;
@@ -44,7 +41,7 @@ export function Lathe({ children }: { children: ReactNode }) {
       raf = 0;
       const p = reduced ? 0 : progress();
       sec.style.setProperty("--p", p.toFixed(4));
-      const i = nearest(Math.round(p * (set.count - 1)));
+      const i = nearest(Math.round(Math.min(1, p / FILM_END) * (set.count - 1)));
       if (i < 0 || i === drawn) return;
       drawn = i;
       const im = frames[i]!;
@@ -81,8 +78,9 @@ export function Lathe({ children }: { children: ReactNode }) {
     (async () => {
       if (reduced) return load(0);
       await load(0);
-      const order: number[] = [];
-      const seen = new Set([0]);
+      // the empty last frame comes early: the page draws its own rod over it
+      const order = [set.count - 1];
+      const seen = new Set([0, set.count - 1]);
       for (const step of [16, 8, 4, 2, 1])
         for (let i = 0; i < set.count; i += step)
           if (!seen.has(i)) {
@@ -110,7 +108,7 @@ export function Lathe({ children }: { children: ReactNode }) {
     <section
       ref={section}
       id="top"
-      className={reduced ? "relative h-[100svh]" : "relative h-[240svh]"}
+      className={reduced ? "relative h-[100svh]" : "relative h-[290svh]"}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <canvas
