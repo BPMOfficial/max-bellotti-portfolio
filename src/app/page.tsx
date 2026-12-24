@@ -1,332 +1,228 @@
 import Image from "next/image";
-import { SECTIONS, type Section as SectionType } from "@/lib/content";
-import { Nav } from "@/components/Nav";
-import { Hud } from "@/components/Hud";
-import { Hero } from "@/components/Hero";
-import { Section } from "@/components/Section";
-import { Gallery } from "@/components/Gallery";
-import { Reveal } from "@/components/Reveal";
-import { SheetFrame } from "@/components/SheetFrame";
-import { Toolpath } from "@/components/Toolpath";
-import { MaterialRemoval } from "@/components/MaterialRemoval";
-import { DrawingSheet } from "@/components/DrawingSheet";
-import { BayonetPath } from "@/components/BayonetPath";
-import { FoilRise } from "@/components/FoilRise";
-import { GeometryReport } from "@/components/GeometryReport";
-import { LinkageCycle } from "@/components/LinkageCycle";
-import { SkillsDro } from "@/components/SkillsDro";
-import { Timeline } from "@/components/Timeline";
-import { SoftwareCard } from "@/components/SoftwareCard";
-import { Coursework } from "@/components/Coursework";
-import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
+import type { ReactNode } from "react";
+import { CaseModel } from "@/components/CaseModel";
+import { Clip } from "@/components/Clip";
+import { Deck } from "@/components/Deck";
+import { Lathe } from "@/components/Lathe";
+import { MailLinks } from "@/components/MailLinks";
+import { Rail, Row } from "@/components/Photos";
+import { Pinsetter } from "@/components/Pinsetter";
+import { Shots } from "@/components/Shots";
+import { DRAWINGS, LAB, NAV, NAVIER, PARTS, PROFILE, RACECAR } from "@/lib/content";
 
-const TOTAL = 10;
-const S = Object.fromEntries(SECTIONS.map((s) => [s.id, s])) as Record<
-  string,
-  SectionType
->;
-
-const FSAE_NODES = [
-  {
-    code: "G00 X0 Y0",
-    when: "Sep 2025",
-    text: "Joined the Global Formula Racing manufacturing group — the joint DHBW Ravensburg / Oregon State programme.",
-  },
-  {
-    code: "G01 Z-12.400",
-    when: "2025–26",
-    text: "Cut outboard suspension hardware in aluminium and steel: tie rods, uprights and clevises, machined to the suspension group's drawings.",
-  },
-  {
-    code: "G43 H01",
-    when: "Winter 2026",
-    text: "Modelled a retaining plate in Siemens NX tying the accumulator to the chassis geometry.",
-  },
-  {
-    code: "M06 T04",
-    when: "Winter 2026",
-    text: "Validated the plate with 3D-printed prototypes before committing any metal.",
-  },
-  {
-    code: "G54 P1",
-    when: "Spring 2026",
-    text: "Produced the ASME Y14.5 drawings used in the suspension outboard cost report.",
-  },
-  {
-    code: "G01 F220",
-    when: "Jun 2026",
-    text: "Travelled with the team to Michigan International Speedway and worked the event — tech inspection, paddock turnaround and grid.",
-  },
-  {
-    code: "M30",
-    when: "Jun 2026",
-    text: "Global Formula Racing took the overall win at Formula SAE Michigan 2026.",
-  },
-];
+function Head({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <div className="gutter mb-8 flex flex-col gap-3 md:mb-10 md:flex-row md:items-end md:justify-between md:gap-12">
+      <h2 className="h2 max-w-[16ch]">{title}</h2>
+      {children && <p className="lede md:max-w-[44ch]">{children}</p>}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <>
-      <Nav />
-      <Hud />
+      <header className="fixed inset-x-0 top-0 z-40 bg-ground/75 backdrop-blur-md">
+        <div className="gutter flex h-16 items-center gap-6">
+          <a href="#top" className="mr-auto text-[17px] font-semibold tracking-tight">
+            Max Bellotti
+          </a>
+          <nav aria-label="Sections" className="hidden gap-6 lg:flex">
+            {NAV.map((n) => (
+              <a key={n.href} href={n.href} className="text-[15px] text-steel transition-colors hover:text-chalk">
+                {n.label}
+              </a>
+            ))}
+          </nav>
+          <a href={PROFILE.resume} target="_blank" className="btn btn-sm">
+            Resume
+          </a>
+        </div>
+      </header>
 
-      <main className="grid-ground">
-        <Hero />
+      <main>
+        <Lathe>
+          <div className="hero-copy gutter absolute inset-x-0 top-[13svh] md:top-auto md:bottom-[12svh]">
+            <h1 className="h1">
+              Max
+              <br />
+              Bellotti
+            </h1>
+            <p className="lede mt-5 max-w-[30ch] text-chalk">
+              I design parts, then cut them myself on manual machines.
+            </p>
+            <p className="mt-3 max-w-[38ch] text-steel">
+              Mechanical engineering, Oregon State. Looking for a summer 2027 internship.
+            </p>
+          </div>
+        </Lathe>
 
-        {/* 01 — Formula SAE */}
-        <Section {...S.fsae} sheet={1} total={TOTAL}>
-          <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
-            <div className="lg:sticky lg:top-24">
-              <Toolpath nodes={FSAE_NODES} />
+        <section id="parts" className="pt-16 md:pt-20">
+          <Head title="Cut by hand">
+            Manual lathe and mill, working from the print. The rod above is modeled on the real ones here.
+          </Head>
+          <Rail photos={PARTS} />
+        </section>
+
+        <section id="racecar" className="section">
+          <div className="grid gap-1 lg:grid-cols-[1.9fr_1fr]">
+            <div className="relative aspect-[3/2]">
+              <Image
+                src="/img/fsae/car.jpg"
+                alt="The Global Formula Racing car in the paddock, wearing number 1."
+                fill
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                className="object-cover"
+              />
             </div>
+            <div className="relative min-h-[320px] max-lg:hidden">
+              <Image
+                src="/img/fsae/trophy.jpg"
+                alt="The Formula SAE Michigan first place overall trophy at sunset."
+                fill
+                sizes="33vw"
+                className="object-cover object-[50%_80%]"
+              />
+            </div>
+          </div>
+          <div className="gutter mt-8 grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.6fr]">
+            <h2 className="h2">My parts on the car that won FSAE Michigan 2026</h2>
+            <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+              {RACECAR.map((r) => (
+                <div key={r.k}>
+                  <dt className="text-[19px] font-semibold">{r.k}</dt>
+                  <dd className="mt-1 text-steel">{r.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section id="case" className="section">
+          <Head title="A metal case for a glass vial">
+            It carries 10 mL of fragrance without letting it touch metal. Four design iterations, two rounds of
+            prints, then 6061 aluminum held to ±0.005 in.
+          </Head>
+          <div className="grid items-stretch gap-1 lg:grid-cols-[1.7fr_1fr]">
+            <CaseModel />
+            <div className="grid grid-cols-2 gap-1 lg:grid-cols-1">
+              <div className="relative min-h-[260px]">
+                <Image
+                  src="/img/precision/print-iterations.jpg"
+                  alt="A white printed case body with red and black cap prototypes."
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 38vw"
+                  className="object-cover object-[50%_35%]"
+                />
+              </div>
+              <div className="relative min-h-[260px]">
+                <Image
+                  src="/img/precision/vials-envelope.jpg"
+                  alt="The case with a red cap beside the glass vials it was sized around."
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 38vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="drawings" className="section">
+          <div className="gutter grid items-center gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.7fr]">
             <div>
-              <Gallery photos={S.fsae.photos.slice(0, 4)} cols={2} />
-              <h3 className="mono mt-12 mb-4 border-b border-line pb-2 text-[10px] tracking-[0.2em] text-signal uppercase">
-                Formula SAE Michigan 2026
-              </h3>
-              <Gallery photos={S.fsae.photos.slice(4)} cols={2} feature />
+              <h2 className="h2">Drawn so someone else can make it</h2>
+              <p className="lede mt-4">Siemens NX. Flick through the sheets.</p>
+            </div>
+            <Deck cards={DRAWINGS} />
+          </div>
+        </section>
+
+        <section id="lab" className="section">
+          <Head title="Wirz Aerospace Lab">
+            I measure the vacuum chambers and model them in NX, run Joule heating FEA in COMSOL, and built the stand
+            that carries two of them.
+          </Head>
+          <Row photos={LAB} />
+        </section>
+
+        <section id="navier" className="section">
+          <Head title="Navier, electric hydrofoils">
+            Two summers as an intern. Parts I designed in Onshape and printed shipped to the first customers.
+          </Head>
+          <Row photos={NAVIER} />
+        </section>
+
+        <section id="pinsetter" className="section">
+          <Head title="I kept these running">
+            A year on AMF 82-70 pinsetters. I traced the pin jams to the distributor arm, in amber, dropping pins out
+            of time with its travel. Resetting bolt torques cut downtime 15%.
+          </Head>
+          <Pinsetter />
+        </section>
+
+        <section id="games" className="section">
+          <div className="relative h-[clamp(420px,56.25vw,92svh)] overflow-hidden">
+            <Clip alt="Forsaken Sword gameplay: boss fights on a storm-lit tower and a pirate deck." />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ground via-ground/20 to-transparent" />
+            <div className="gutter absolute inset-x-0 bottom-8 flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <h2 className="h2">Forsaken Sword</h2>
+                <p className="lede mt-2">My dungeon game for iPhone, iPad and Mac. Beta is free.</p>
+              </div>
+              <a href={PROFILE.game} target="_blank" rel="noopener" className="btn btn-hot">
+                Play it
+              </a>
             </div>
           </div>
-        </Section>
-
-        {/* 02 — Machine shop */}
-        <Section {...S.shop} sheet={2} total={TOTAL}>
-          <Reveal>
-            <MaterialRemoval />
-          </Reveal>
-          <div className="mt-12">
-            <Gallery photos={S.shop.photos.slice(0, 8)} cols={4} />
-          </div>
-          <h3 className="mono mt-14 mb-4 border-b border-line pb-2 text-[10px] tracking-[0.2em] text-signal uppercase">
-            Qualifications — cut to print, measured and signed off
-          </h3>
-          <Gallery photos={S.shop.photos.slice(8)} cols={3} />
-        </Section>
-
-        {/* 03 — CAD & drafting */}
-        <Section {...S.cad} sheet={3} total={TOTAL}>
-          <Reveal>
-            <DrawingSheet />
-          </Reveal>
-          <div className="mt-12">
-            <Gallery photos={S.cad.photos.slice(1)} cols={3} />
-          </div>
-        </Section>
-
-        {/* 04 — Precision manufacturing */}
-        <Section {...S.precision} sheet={4} total={TOTAL}>
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <Reveal>
-              <BayonetPath />
-            </Reveal>
-            <Reveal delay={100}>
-              <Gallery photos={S.precision.photos.slice(3, 6)} cols={3} />
-            </Reveal>
-          </div>
-          <h3 className="mono mt-14 mb-4 border-b border-line pb-2 text-[10px] tracking-[0.2em] text-signal uppercase">
-            Prototype to product
-          </h3>
-          <Gallery
-            photos={[
-              ...S.precision.photos.slice(6),
-              ...S.precision.photos.slice(0, 3),
-            ]}
-            cols={3}
-          />
-        </Section>
-
-        {/* 05 — Navier */}
-        <Section {...S.navier} sheet={5} total={TOTAL}>
-          <Reveal>
-            <FoilRise />
-          </Reveal>
-          <div className="mt-12">
-            <Gallery photos={S.navier.photos.slice(1)} cols={3} />
-          </div>
-        </Section>
-
-        {/* 06 — Wirz Aerospace Lab */}
-        <Section {...S.wirz} sheet={6} total={TOTAL}>
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-            <Reveal>
-              <figure className="border border-line bg-panel">
-                <div className="mono flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-line px-4 py-2.5 text-[10px] tracking-[0.16em] uppercase">
-                  <span className="text-signal">Hall effect thruster</span>
-                  <span className="ml-auto text-steel-dim">Vacuum chamber viewport</span>
-                </div>
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
-                  <Image
-                    src="/img/wirz/plasma-discharge.jpg"
-                    alt="A plasma discharge running inside one of the lab's vacuum chambers, between the Helmholtz coils on the optical breadboard."
-                    fill
-                    sizes="(max-width:1024px) 100vw, 700px"
-                    className="object-cover"
-                  />
-                </div>
-                <figcaption className="border-t border-line px-4 py-3 text-[12.5px] leading-relaxed text-steel-dim">
-                  A plasma discharge running inside one of the lab&apos;s vacuum
-                  chambers, between the Helmholtz coils on the optical breadboard.
-                  Photographed through the chamber viewport during a test run.
-                </figcaption>
-              </figure>
-            </Reveal>
-            <Reveal delay={100}>
-              <GeometryReport />
-              <p className="mt-4 text-[14px] leading-relaxed text-steel-dim">
-                Imported STEP geometry is rarely simulation-ready. Each chamber is
-                measured, checked for sealed cavities and mating references, then
-                the interior plasma volume is extracted as its own solid so COMSOL
-                has a fluid domain to solve in.
+          <div className="mt-1 grid gap-1 md:grid-cols-[2fr_1fr]">
+            <div className="relative aspect-video overflow-hidden md:aspect-auto md:h-[clamp(320px,37vw,620px)]">
+              <Shots
+                shots={[
+                  { src: "/img/apps/shop-wide.jpg", alt: "A lantern-lit underground machine shop from Max's machining game." },
+                  { src: "/img/apps/shop-saw.jpg", alt: "" },
+                  { src: "/img/apps/shop-wrecks.jpg", alt: "" },
+                ]}
+              />
+              <p className="tile-text">
+                <b>Machining game</b> Read the print, make the part, get graded. In development.
               </p>
-            </Reveal>
-          </div>
-
-          <h3 className="mono mt-14 mb-4 border-b border-line pb-2 text-[10px] tracking-[0.2em] text-signal uppercase">
-            Chamber hardware & geometry preparation
-          </h3>
-          <Gallery photos={S.wirz.photos.slice(1)} cols={4} />
-        </Section>
-
-        {/* 07 — Maintenance */}
-        <Section {...S.maintenance} sheet={7} total={TOTAL}>
-          <Reveal>
-            <LinkageCycle />
-          </Reveal>
-          <div className="mt-12">
-            <Gallery photos={S.maintenance.photos} cols={2} />
-          </div>
-        </Section>
-
-        {/* 08 — Coursework */}
-        <section id="course" className="scroll-mt-20 border-t border-line py-20 md:py-28">
-          <div className="mx-auto max-w-[1600px] px-5 md:px-8">
-            <SheetFrame index="08" kicker="Analysis" sheet={8} total={TOTAL}>
-              <Reveal>
-                <p className="mono mb-4 flex items-center gap-3 text-[10px] tracking-[0.22em] text-signal uppercase">
-                  <span className="inline-block h-px w-7 bg-signal" />
-                  08 — Analysis
-                </p>
-                <h2 className="display text-[clamp(2rem,5.2vw,3.75rem)] text-chalk">
-                  Coursework
-                </h2>
-                <p className="mt-6 max-w-3xl text-[15.5px] leading-relaxed text-steel md:text-[17px]">
-                  The analytical half of the same work. Dynamics, strength of
-                  materials and quantum physics are what let me argue that a part
-                  will hold before I cut it — and what makes a COMSOL result
-                  something to check rather than something to believe.
-                </p>
-              </Reveal>
-              <div className="mt-10">
-                <Coursework />
-              </div>
-            </SheetFrame>
+            </div>
+            <div className="relative aspect-video overflow-hidden md:aspect-auto">
+              <Image
+                src="/img/apps/car-teaser.jpg"
+                alt="A brake rotor and hub modeled in 3D, in near darkness."
+                fill
+                sizes="(max-width: 768px) 100vw, 34vw"
+                className="object-cover"
+              />
+              <p className="tile-text">
+                <b>Something for cars</b> Under wraps for now.
+              </p>
+            </div>
           </div>
         </section>
-
-        {/* 09 — Software */}
-        <section id="software" className="scroll-mt-20 border-t border-line py-20 md:py-28">
-          <div className="mx-auto max-w-[1600px] px-5 md:px-8">
-            <SheetFrame index="09" kicker="Software" sheet={9} total={TOTAL}>
-              <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-                <div>
-                  <Reveal>
-                    <p className="mono mb-4 flex items-center gap-3 text-[10px] tracking-[0.22em] text-signal uppercase">
-                      <span className="inline-block h-px w-7 bg-signal" />
-                      09 — Software
-                    </p>
-                    <h2 className="display text-[clamp(2rem,5.2vw,3.75rem)] text-chalk">
-                      The Forsaken Path
-                    </h2>
-                  </Reveal>
-                  <Reveal delay={90}>
-                    <p className="mt-6 max-w-3xl text-[15.5px] leading-relaxed text-steel md:text-[17px]">
-                      A dungeon-crawler ARPG built for Roblox in Luau — and the
-                      place I work out systems thinking away from metal. It is
-                      architected the way a test rig is: trust boundaries drawn
-                      first, state made reproducible, and every balance decision
-                      checked against an offline simulation before it ships.
-                    </p>
-                  </Reveal>
-                </div>
-                <Reveal delay={120} className="lg:pt-2">
-                  <dl className="divide-y divide-line border-y border-line">
-                    {[
-                      { k: "Language", v: "Luau" },
-                      { k: "Sync", v: "Rojo — filesystem to Studio" },
-                      { k: "Balance", v: "Offline harnesses in Lune" },
-                      { k: "Assets", v: "Headless Blender generation" },
-                      { k: "Persistence", v: "(baseId, itemLevel, rarity, seed)" },
-                    ].map((s) => (
-                      <div key={s.k} className="py-2.5">
-                        <dt className="mono text-[10px] tracking-[0.14em] text-steel-dim uppercase">
-                          {s.k}
-                        </dt>
-                        <dd className="mono mt-1 text-[12.5px] leading-snug text-chalk">
-                          {s.v}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </Reveal>
-              </div>
-              <div className="mt-12">
-                <Reveal>
-                  <SoftwareCard />
-                </Reveal>
-              </div>
-            </SheetFrame>
-          </div>
-        </section>
-
-        {/* 10 — Skills & experience */}
-        <section id="profile" className="scroll-mt-20 border-t border-line py-20 md:py-28">
-          <div className="mx-auto max-w-[1600px] px-5 md:px-8">
-            <SheetFrame index="10" kicker="Profile" sheet={10} total={TOTAL}>
-              <Reveal>
-                <p className="mono mb-4 flex items-center gap-3 text-[10px] tracking-[0.22em] text-signal uppercase">
-                  <span className="inline-block h-px w-7 bg-signal" />
-                  10 — Profile
-                </p>
-                <h2 className="display text-[clamp(2rem,5.2vw,3.75rem)] text-chalk">
-                  Skills & Experience
-                </h2>
-              </Reveal>
-
-              <div className="mt-12">
-                <SkillsDro />
-              </div>
-
-              <h3 className="mono mt-16 mb-8 border-b border-line pb-2 text-[10px] tracking-[0.2em] text-signal uppercase">
-                Experience
-              </h3>
-              <Timeline />
-
-              <Reveal delay={120}>
-                <dl className="mono mt-14 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-8 sm:grid-cols-4">
-                  {[
-                    { k: "Degree", v: "B.S. Mechanical Engineering" },
-                    { k: "Focus", v: "Aerospace" },
-                    { k: "School", v: "Oregon State Honors College" },
-                    { k: "Expected", v: "June 2028" },
-                  ].map((s) => (
-                    <div key={s.k}>
-                      <dt className="text-[10px] tracking-[0.16em] text-steel-dim uppercase">
-                        {s.k}
-                      </dt>
-                      <dd className="mt-1 text-[13px] leading-snug text-chalk">{s.v}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </Reveal>
-            </SheetFrame>
-          </div>
-        </section>
-
-        <Contact />
       </main>
 
-      <Footer />
+      <footer id="contact" className="gutter pb-14 pt-24 md:pt-32">
+        <h2 className="h1 max-w-[14ch]">Hire me for summer 2027</h2>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <a href={PROFILE.resume} target="_blank" className="btn btn-hot">
+            Resume (PDF)
+          </a>
+          <MailLinks className="btn" />
+          <a href={PROFILE.linkedin} target="_blank" rel="noopener" className="btn">
+            LinkedIn
+          </a>
+          <a href={PROFILE.game} target="_blank" rel="noopener" className="btn">
+            forsakensword.com
+          </a>
+        </div>
+        <p className="mt-14 text-[15px] text-steel-dim">
+          Honors B.S. Mechanical Engineering, Oregon State University, June 2028. Event photos by Global Formula Racing
+          photographers. Navier photo courtesy of Navier.
+        </p>
+      </footer>
     </>
   );
 }
